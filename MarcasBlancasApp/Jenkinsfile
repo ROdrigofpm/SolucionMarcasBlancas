@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Restaurar Dependencias') {
+            steps {
+                echo 'Ejecutando: dotnet restore'
+                bat 'dotnet restore SolucionMarcasBlancas.sln'
+            }
+        }
+
+        stage('Compilar Proyecto') {
+            steps {
+                echo 'Ejecutando: dotnet build'
+                bat 'dotnet build SolucionMarcasBlancas.sln --configuration Release'
+            }
+        }
+
+        stage('Ejecutar Pruebas') {
+            steps {
+                echo 'Ejecutando: dotnet test'
+                bat 'dotnet test SolucionMarcasBlancas.sln --no-build --configuration Release'
+            }
+        }
+
+        stage('Publicar Aplicación') {
+            steps {
+                echo 'Ejecutando: dotnet publish'
+                bat 'dotnet publish MarcasBlancasApp/MarcasBlancasApp.csproj --configuration Release -o ./publish'
+            }
+        }
+    }
+}

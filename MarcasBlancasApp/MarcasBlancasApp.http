@@ -1,0 +1,6 @@
+@MarcasBlancasApp_HostAddress = http://localhost:5008
+
+GET {{MarcasBlancasApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
